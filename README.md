@@ -2,9 +2,13 @@
 
 一款可离线玩的单人 3D 第一人称射击游戏。在海港废墟里躲避火力，守住防线，击退三波战斗机器人。
 
-**[下载游戏 ZIP](https://github.com/CharlesWuu/rift-ops/releases/latest/download/rift-ops.zip)**　·　[查看版本说明](https://github.com/CharlesWuu/rift-ops/releases/latest)
+**[在线试玩](https://charleswuu.github.io/rift-ops/)**　·　[下载游戏 ZIP](https://github.com/CharlesWuu/rift-ops/releases/latest/download/rift-ops.zip)　·　[查看版本说明](https://github.com/CharlesWuu/rift-ops/releases/latest)
 
-## 下载并开始游戏
+## 在线试玩
+
+打开 [沙港突袭](https://charleswuu.github.io/rift-ops/)，选择武器，点击 **开始行动** 即可游玩，无需下载或登录。推荐用桌面版 Chrome 或 Edge，配合键盘和鼠标操作。
+
+## 下载离线版
 
 1. 在仓库的 **Releases** 页面下载 `rift-ops.zip`。也可以在仓库首页选择 **Code → Download ZIP** 下载源码包。
 2. **完整解压**到任意文件夹，保留 `vendor` 子目录及其他文件的相对位置。
