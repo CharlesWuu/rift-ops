@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>沙港突袭 · RIFT OPS</title>
+<link rel="stylesheet" href="game.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="world"></canvas>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="speaker"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="silent"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="shrink"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol viewBox="0 0 24 24" id="trophy"><path d="M6 4h12v5a6 6 0 1 1-12 0zM6 6H2q0 7 5 6m11-6h4q0 7-5 6m-5 3v5m-4 0h8"/></symbol>
+<symbol viewBox="0 0 24 24" id="keyboard"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.5m4 0h.5m4 0h.5m4 0h.5M5 12h.5m4 0h.5m4 0h.5m4 0h.5M8 15.5h8"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="M6 3L21 12 6 21Z" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</svg>
+<div id="menu">
+<header><div class="brand"><svg viewBox="0 0 52 34"><path fill="currentColor" stroke="none" d="M0 33 13 1h38l-4 10H21l-9 22zm17 0 7-18h21l-4 9H31l7 9H25l-4-5-2 5z"/></svg>RIFT <span>OPS</span></div>
+<div class="utils"><button id="audio" title="关闭音效" aria-label="关闭音效"><svg><use href="#speaker"/></svg></button><button id="screen" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button></div></header>
+<main>
+<div class="tag"><i></i><span id="kicker">OPERATION&nbsp; / &nbsp;01</span></div>
+<h1 id="title">沙港突袭</h1>
+<div id="description">守住港口，击退三波战斗机器人。</div>
+<div id="stats" hidden></div>
+<div id="arsenal" role="group" aria-label="选择武器">
+<button id="ak" aria-pressed="true"><svg viewBox="0 0 104 34"><path d="M2 13 24 9 29 6H52L58 4H78V7H91L93 2H95V8H103V11H80L74 15H55L59 23 67 28 62 33 52 27 46 16 39 17 33 27 28 25 30 16H23L4 23Z"/></svg>AK-47</button>
+<button id="m4" aria-pressed="false"><svg viewBox="0 0 104 34"><path d="M2 8H30L31 6H38V2H47V6H55V8H88V10H103V13H85L81 16H58L60 29H51L48 18H40L35 27 29 25 32 16H20L3 23Z"/></svg>M416</button>
+</div>
+<div class="actions">
+<button id="start" class="primary"><svg><use href="#play"/></svg><span>开始行动</span><i></i></button>
+<button id="guide"><svg><use href="#keyboard"/></svg>操作指南</button>
+<button id="home" hidden>返回主界面</button>
+</div>
+</main>
+<footer><svg><use href="#trophy"/></svg>最高得分<strong id="best">0</strong></footer>
+</div>
+<dialog id="manual">
+<div class="row"><h2>操作指南</h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+<div id="keys">
+<p>切换武器<span><kbd>1</kbd> AK-47　<kbd>2</kbd> M416</span></p>
+<p>移动<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></p>
+<p>瞄准 / 开火<span>移动鼠标 / 按住左键</span></p>
+<p>精确瞄准<span>按住右键</span></p>
+<p>换弹 / 冲刺<span><kbd>R</kbd> / <kbd>Shift</kbd></span></p>
+<p>暂停 / 释放鼠标<span><kbd>P</kbd> / <kbd>Esc</kbd></span></p>
+<small>鼠标未锁定时，拖动画面转向，或用方向键瞄准，按住空格键射击。</small>
+</div>
+<p id="touchGuide" hidden>左侧滑动移动，右侧滑动瞄准。按住开火键连续射击，点按弹药区换弹，点按枪名切换武器。</p>
+<small>击毁机器人得 100 分，命中头部完成击杀得 150 分。每波结束回复 30 点生命并补满弹匣。</small>
+</dialog>
+<div id="hud" hidden>
+<div id="hurt"></div><div id="hit"></div>
+<div class="top"><canvas id="radar" width="240" height="240"></canvas><div class="objective"><span id="wave"></span><b id="left"></b></div>
+<div class="score"><b id="points">0</b> 分 <button id="pauseGame" aria-label="暂停"><svg><use href="#pause"/></svg></button></div></div>
+<div id="notice"></div><div id="feed"></div>
+<div id="reticle"><i></i><i></i><i></i><i></i></div>
+<div id="marker">×</div><div id="status"></div>
+<div id="vitals"><div><span>✚</span> <strong id="life">100</strong></div><div class="bar"><div id="health"></div></div></div>
+<button id="switchGun" aria-label="切换武器">AK-47</button>
+<button id="ammo" aria-label="换弹"><strong id="rounds">30</strong> / ∞<div class="bar"><div id="mag"></div></div></button>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="shoot">开火</button></div>
+</div>
+<div id="error" hidden>3D 场景加载失败。请使用支持 WebGL 的浏览器，并开启图形加速后刷新。</div>
+<script src="vendor/three.min.js"></script>
+<script src="combat.js"></script>
+<script src="scene.js"></script>
+<script src="battlefield.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body></html>
